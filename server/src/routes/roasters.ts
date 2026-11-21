@@ -9,6 +9,7 @@ import { auditBefore, auditAfter, captureOldValues, storeEntityForAudit } from '
 import { createAuditLog, getClientIP, getUserAgent, getEntityName } from '../lib/auditService';
 import { generateUniqueRoasterSlug } from '../lib/slug';
 import { SOCIAL_NETWORK_KEYS } from '../lib/socialNetworks';
+import { revalidatePublicRoaster } from '../lib/revalidation';
 
 const router = Router();
 // Use shared Prisma client
@@ -798,6 +799,11 @@ router.get('/:id', [
           },
           orderBy: { discoveredAt: 'desc' }
         },
+        sourceCountries: {
+          include: {
+            country: true
+          }
+        },
         _count: {
           select: {
             reviews: true,
@@ -887,7 +893,47 @@ router.get('/:id', [
     // Only expose socialNetworks field
     (roasterWithImageUrl as any).socialNetworks = roaster.socialNetworks ?? null;
 
-    res.json(roasterWithImageUrl);
+    if (userRole === 'admin') {
+      return res.json(roasterWithImageUrl);
+    }
+
+    const publicRoaster = {
+      id: roasterWithImageUrl.id,
+      name: roasterWithImageUrl.name,
+      description: roasterWithImageUrl.description,
+      address: roasterWithImageUrl.address,
+      city: roasterWithImageUrl.city,
+      state: roasterWithImageUrl.state,
+      zipCode: roasterWithImageUrl.zipCode,
+      country: roasterWithImageUrl.country,
+      latitude: roasterWithImageUrl.latitude,
+      longitude: roasterWithImageUrl.longitude,
+      phone: roasterWithImageUrl.phone,
+      website: roasterWithImageUrl.website,
+      email: roasterWithImageUrl.email,
+      onlineOnly: roasterWithImageUrl.onlineOnly,
+      verified: roasterWithImageUrl.verified,
+      featured: roasterWithImageUrl.featured,
+      rating: roasterWithImageUrl.rating,
+      reviewCount: roasterWithImageUrl.reviewCount,
+      founded: roasterWithImageUrl.founded,
+      closedYear: roasterWithImageUrl.closedYear,
+      images: roasterWithImageUrl.images,
+      imageUrl: roasterWithImageUrl.imageUrl,
+      roasterImages: roasterWithImageUrl.roasterImages,
+      specialties: roasterWithImageUrl.specialties,
+      sourceCountries: roasterWithImageUrl.sourceCountries,
+      hours: roasterWithImageUrl.hours,
+      showHours: roasterWithImageUrl.showHours,
+      socialNetworks: roasterWithImageUrl.socialNetworks,
+      isFavourited: false,
+      discoveredThrough: roasterWithImageUrl.discoveredThrough,
+      createdAt: roasterWithImageUrl.createdAt,
+      updatedAt: roasterWithImageUrl.updatedAt,
+      reviews: roasterWithImageUrl.reviews,
+    };
+
+    res.json(publicRoaster);
   } catch (error) {
     console.error('Get roaster error:', error);
     res.status(500).json({ error: 'Internal server error' });
@@ -1492,6 +1538,7 @@ router.put('/:id', [
       });
     }
 
+    void revalidatePublicRoaster(id);
     res.json({
       message: 'Roaster updated successfully',
       roaster,
@@ -1586,6 +1633,7 @@ router.delete('/:id', [
       console.error('Failed to write DELETE audit log for roaster:', auditErr);
     }
 
+    void revalidatePublicRoaster(id);
     res.json({
       message: 'Roaster deleted successfully',
     });
@@ -1832,6 +1880,7 @@ router.patch('/:id/verify', [
     // Store entity for audit logging
     res.locals.auditEntity = roaster;
 
+    void revalidatePublicRoaster(id);
     res.json({
       message: 'Roaster verified successfully',
       roaster,
@@ -2459,6 +2508,7 @@ router.put('/:id/source-countries', [
     });
 
     const countries = updatedRoaster?.sourceCountries.map(sc => sc.country) || [];
+    void revalidatePublicRoaster(id);
     res.json({
       message: 'Source countries updated successfully',
       countries

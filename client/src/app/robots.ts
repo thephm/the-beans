@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
+import { CANONICAL_SITEMAP_URL } from '@/lib/publicSite';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://thebeans.onrender.com';
-
   return {
     rules: [
       {
@@ -16,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: CANONICAL_SITEMAP_URL,
   };
 }

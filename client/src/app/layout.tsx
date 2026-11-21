@@ -4,9 +4,10 @@ import { Providers } from './providers'
 import { Navbar } from '@/components/Navbar'
 import { ConditionalFooter } from '@/components/ConditionalFooter'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
+import { CANONICAL_SITE_URL } from '@/lib/publicSite'
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://thebeans.onrender.com'),
+  metadataBase: new URL(CANONICAL_SITE_URL),
   title: {
     default: 'The Beans - Coffee Roaster Discovery',
     template: '%s | The Beans',

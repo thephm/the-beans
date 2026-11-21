@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test:link-input": "node scripts/testLinkInput.cjs",
     "test:request-diagnostics": "node scripts/testRequestDiagnostics.cjs",
-    "test:person-roles": "node scripts/testPersonRoles.cjs"
+    "test:person-roles": "node scripts/testPersonRoles.cjs",
+    "test:phase1-geo": "node scripts/testPhase1Geo.cjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

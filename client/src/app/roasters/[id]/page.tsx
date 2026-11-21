@@ -3,6 +3,7 @@ import type { Roaster } from '@/types';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getInternalRequestHeaders } from '@/server/requestDiagnostics';
+import { CANONICAL_SITE_URL } from '@/lib/publicSite';
 
 const isValidRoasterId = (id: string | undefined) =>
   Boolean(id && id !== 'null' && id !== 'undefined');
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   return {
     title: roaster?.name ? { absolute: roaster.name } : 'Roaster',
     description: roaster?.description || undefined,
+    alternates: {
+      canonical: `${CANONICAL_SITE_URL}/roasters/${encodeURIComponent(id)}`,
+    },
   };
 }
 
@@ -48,7 +52,7 @@ const getApiBaseUrl = () => {
   let url: string | undefined = process.env.NEXT_PUBLIC_API_URL;
 
   if (url) {
-    if (url.includes('localhost')) {
+    if (process.env.DOCKER_ENV === 'true' && url.includes('localhost')) {
       return url.replace('localhost', 'server');
     }
     return url;
@@ -94,6 +98,7 @@ export default async function RoasterDetailPage({
   }
 
   const hideShareHeart = isTruthySearchParam(searchParams?.hideShareHeart) || isTruthySearchParam(searchParams?.hideActions);
+  const roaster = await response.json() as Roaster;
 
-  return <RoasterDetail id={id} hideShareHeart={hideShareHeart} />;
+  return <RoasterDetail id={id} hideShareHeart={hideShareHeart} initialRoaster={roaster} />;
 }

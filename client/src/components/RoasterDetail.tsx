@@ -64,12 +64,12 @@ interface Specialty {
 interface Roaster {
   id: string
   name: string
-  description: string
-  imageUrl: string
-  city: string
-  state: string
+  description?: string
+  imageUrl?: string
+  city?: string
+  state?: string
   country?: string
-  address: string
+  address?: string
   phone?: string
   website?: string
   email?: string
@@ -100,19 +100,28 @@ interface Roaster {
 interface RoasterDetailProps {
   id: string
   hideShareHeart?: boolean
+  initialRoaster?: Roaster | null
 }
 
-const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = false }) => {
+const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = false, initialRoaster = null }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { showRatings } = useFeatureFlags();
-  const [roaster, setRoaster] = useState<Roaster | null>(null);
+  const [roaster, setRoaster] = useState<Roaster | null>(initialRoaster);
   const [editingSource, setEditingSource] = useState(false);
   const [sourceType, setSourceType] = useState('');
   const [sourceDetails, setSourceDetails] = useState('');
   const [sourceSaving, setSourceSaving] = useState(false);
-  const [roasterImages, setRoasterImages] = useState<RoasterImageData[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [roasterImages, setRoasterImages] = useState<RoasterImageData[]>(() => {
+    if (initialRoaster?.roasterImages?.length) return initialRoaster.roasterImages
+    return (initialRoaster?.images || []).map((url, index) => ({
+      id: `legacy-${index}`,
+      url,
+      description: initialRoaster?.name,
+      isPrimary: index === 0,
+    }))
+  });
+  const [loading, setLoading] = useState(!initialRoaster);
   const [error, setError] = useState<string | null>(null);
   const [isFavourited, setIsFavourited] = useState(false);
 
@@ -178,6 +187,14 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
   };
 
   useEffect(() => {
+    if (initialRoaster) {
+      setRoaster(initialRoaster)
+      setSourceType(initialRoaster.sourceType || '')
+      setSourceDetails(initialRoaster.sourceDetails || '')
+      setIsFavourited(initialRoaster.isFavourited || false)
+      setLoading(false)
+      return
+    }
     if (id) {
       fetchRoaster(id);
     }

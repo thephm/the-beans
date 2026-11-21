@@ -38,6 +38,10 @@ services:
         value: 5000
       - key: CORS_ORIGIN
         sync: false # IMPORTANT: Set to "https://thebeans.ca,https://the-beans-frontend.onrender.com" in Render dashboard
+      - key: FRONTEND_URL
+        value: https://thebeans.ca
+      - key: REVALIDATION_SECRET
+        sync: false # Shared secret for authenticated Next.js cache revalidation
       - key: ADMIN_EMAIL
         sync: false # Set to your desired admin email
       - key: ADMIN_USERNAME  
@@ -84,7 +88,11 @@ services:
       - key: NEXT_PUBLIC_API_URL
         sync: false # IMPORTANT: Set to "https://the-beans-api.onrender.com" in Render dashboard
       - key: NEXT_PUBLIC_SITE_URL
-        sync: false # Set to the public frontend origin; used to identify same-origin server fetches
+        value: https://thebeans.ca
+      - key: FRONTEND_URL
+        value: https://thebeans.ca
+      - key: REVALIDATION_SECRET
+        sync: false # Shared secret for authenticated Next.js cache revalidation
       - key: NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
         sync: false # Set manually in Render dashboard
       - key: REQUEST_DIAGNOSTICS
