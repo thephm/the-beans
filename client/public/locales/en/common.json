@@ -36,7 +36,7 @@
     "signUpForFree": "Sign up for free",
     "signInHere": "Sign in here",
     "createAccount": "Create your account",
-    "joinCommunity": "Join our community of coffee lovers",
+    "joinCommunity": "Save your favourite roasters",
     "agreeToTerms": "I agree to the",
     "and": "and",
     "termsOfService": "Terms of Service",
@@ -45,8 +45,8 @@
     "orSignUpWith": "Or sign up with", 
     "google": "Google",
     "twitter": "Twitter",
-    "joinCommunityTitle": "Join our community!",
-    "joinCommunitySubtitle": "Create your free account and start discovering amazing coffee",
+    "joinCommunityTitle": "Create your account",
+    "joinCommunitySubtitle": "A free account lets you save your favourite roasters. You can browse without one.",
     "emailAddress": "Email address",
     "creatingAccount": "Creating account...",
     "passwordsNotMatch": "Passwords do not match",
@@ -336,17 +336,17 @@
   "hero": {
     "title": "Discover Amazing Coffee",
     "subtitle": "Find the best local coffee roasters in your area. From artisanal espresso to specialty single-origin beans, discover your perfect cup.",
-    "joinCommunity": "Join The Community",
+    "suggestRoaster": "Suggest a Roaster",
     "locationBased": "Location-Based",
     "locationDescription": "Find roasters near your location",
     "qualityBeans": "Quality Beans",
     "qualityDescription": "Discover fresh, artisanal coffee roasters",
-    "community": "Community",
-    "communityDescription": "Connect with fellow coffee enthusiasts"
+    "favourites": "Your Favourites",
+    "favouritesDescription": "Save the roasters you like with a free account"
   },
   "footer": {
     "tagline": "Connecting coffee lovers with exceptional roasters worldwide.",
-    "description": "Your ultimate destination for discovering fresh coffee roasters. Join our community of coffee lovers and never miss a great cup again.",
+    "description": "A guide to independent coffee roasters, by town. Find one near you, or suggest one we are missing.",
     "support": "Support",
     "contactUs": "Contact Us",
     "apiDocs": "API Docs",
@@ -433,18 +433,18 @@
         "description": "Find amazing coffee roasters in your neighbourhood and beyond."
       },
       "buildCommunity": {
-        "title": "Build Community", 
-        "description": "Connect with fellow coffee lovers and share your favourite discoveries."
+        "title": "Help Us Grow", 
+        "description": "Know a roaster we are missing? Suggest it and we will look into it."
       },
       "qualityFirst": {
-        "title": "Quality First",
-        "description": "Every roaster in our platform is carefully curated for excellence."
+        "title": "Checked by a Person",
+        "description": "Every listing is reviewed by a person before it appears on the site."
       }
     },
     "story": {
       "title": "Our Story",
       "paragraph1": "The Beans was born from a simple frustration: finding truly exceptional coffee shouldn't be hard. As coffee enthusiasts ourselves, we noticed that the best roasters were often hidden gems, known only to locals or discovered by chance.",
-      "paragraph2": "We created The Beans to change that. Our platform brings together passionate coffee roasters and curious coffee lovers in one beautiful, easy-to-use community.",
+      "paragraph2": "We created The Beans to change that. It gathers independent coffee roasters in one place, so you can see who is roasting near you.",
       "paragraph3": "Whether you're searching for that perfect espresso blend, or wanting to discover what's roasting in your neighborhood, The Beans is your guide to coffee excellence."
     },
     "values": {
@@ -455,11 +455,11 @@
       },
       "community": {
         "title": "Community",
-        "description": "Coffee brings people together. We foster connections between coffee roasters and coffee lovers that extend beyond transactions."
+        "description": "Independent roasters are part of their towns. We link you straight to them, so you can visit or buy direct."
       },
       "quality": {
         "title": "Quality",
-        "description": "We believe everyone deserves exceptional coffee. That's why we carefully curate every roaster on our platform."
+        "description": "A guide is only useful if you can trust it. That is why a person reviews every listing before it goes live."
       },
       "innovation": {
         "title": "Innovation",
@@ -473,9 +473,9 @@
     },
     "cta": {
       "title": "Ready to Discover Amazing Coffee?",
-      "subtitle": "Join our community and start exploring the best coffee your area has to offer.",
+      "subtitle": "Find the roasters in your area. No account needed.",
       "startExploring": "Start Exploring",
-      "joinCommunity": "Join the Community"
+      "createAccount": "Create an Account"
     }
   },
   "roasterDetail": {
@@ -500,6 +500,7 @@
   "onlineOnlyDesc": "This roaster operates exclusively online with no physical retail location.",
   "hoursNotAvailable": "Hours information not available",
   "callAction": "Call",
+    "directions": "Get directions",
   "socials": "Socials"
   },
   "carousel": {
@@ -548,6 +549,7 @@
       },
       "eventTypes": {
         "page_view": "Page View",
+        "roaster_click": "Roaster click",
         "signup": "Signup",
         "login": "Login",
         "favourite": "Favourite",

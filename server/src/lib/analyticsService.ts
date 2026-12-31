@@ -72,7 +72,8 @@ export async function getEventStats({
       period = ts.toISOString().slice(0, 10);
     }
 
-    if (eventType === 'page_view') {
+    // Both event types carry the page path, so report them per page
+    if (eventType === 'page_view' || eventType === 'roaster_click') {
         const ed: any = e.eventData;
         const pagePath = (ed as any)['path'] || (ed as any)['page'] || 'unknown';
       const key = `${period}::${String(e.eventType)}::${pagePath}`;

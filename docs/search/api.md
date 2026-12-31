@@ -108,3 +108,11 @@ Search for roasters by specialty, location, and other filters.
 
 
 See also: [Design](design.md), [Overview](overview.md), [Requirements](requirements.md), [Test Cases](test.md)
+
+## Location search (`GET /api/search/roasters?location=`)
+
+- Accents, case, hyphens and `St`/`Saint` are ignored, so `Montréal` and `Montreal` return the same roasters.
+- A Canadian town also returns roasters within `radius` kilometres (default 25). Order: roasters in the town, then nearby ones by distance, then other text matches.
+- `Town, Province` works, with full names or abbreviations (`Hamilton, ON`).
+- Roasters without coordinates are placed at the centre of their town.
+- Town coordinates are in `server/data/canada-places.csv`, derived from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). It covers places of about 1,000 people or more. A town that is not listed is matched by name only.

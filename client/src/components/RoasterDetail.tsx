@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFeatureFlags } from '@/hooks/useFeatureFlags';
 import RoasterImage from '@/components/RoasterImage';
+import { RoasterLink } from '@/components/RoasterLink';
 import ImageCarousel from '@/components/ImageCarousel';
 import { apiClient } from '@/lib/api';
 import { getSocial } from '@/lib/socials';
@@ -302,8 +303,11 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
     return (
       <div className="flex flex-wrap gap-2">
         {socialLinks.map(({ url, Icon, name, color }) => (
-          <a
+          <RoasterLink
             key={name}
+            roasterId={roaster.id}
+            clickTarget="social"
+            source="detail"
             href={url}
             target="_blank"
             rel="noopener noreferrer"
@@ -318,7 +322,7 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
                 '&:hover': { color: color }
               }} 
             />
-          </a>
+          </RoasterLink>
         ))}
       </div>
     );
@@ -554,6 +558,19 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
                                 {[roaster.city, roaster.state, roaster.country].filter(Boolean).join(', ')}
                               </p>
                             )}
+                            {roaster.address && !roaster.onlineOnly && (
+                              <RoasterLink
+                                roasterId={roaster.id}
+                                clickTarget="directions"
+                                source="detail"
+                                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([roaster.name, roaster.address, roaster.city, roaster.state, roaster.country].filter(Boolean).join(', '))}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary-600 dark:text-primary-400 hover:underline"
+                              >
+                                {t('roasterDetail.directions', 'Get directions')}
+                              </RoasterLink>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -565,20 +582,26 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{t('roasterDetail.phone')}</p>
                             <div className="flex items-center gap-2">
-                              <a
+                              <RoasterLink
+                                roasterId={roaster.id}
+                                clickTarget="phone"
+                                source="detail"
                                 href={`tel:${roaster.phone}`}
                                 className="text-primary-600 dark:text-primary-400 hover:underline"
                               >
                                 {roaster.phone}
-                              </a>
-                              <a
+                              </RoasterLink>
+                              <RoasterLink
+                                roasterId={roaster.id}
+                                clickTarget="phone"
+                                source="detail"
                                 href={`tel:${roaster.phone}`}
                                 className="ml-2 px-3 py-1 rounded-lg bg-gradient-to-r from-primary-500 to-orchid-500 text-white hover:shadow-lg transition-all flex items-center justify-center text-sm h-8 min-w-[48px] max-w-[70px]"
                                 style={{ fontWeight: 500 }}
                                 title={t('roasterDetail.callAction', 'Call')}
                               >
                                 {t('roasterDetail.callAction', 'Call')}
-                              </a>
+                              </RoasterLink>
                             </div>
                           </div>
                         </div>
@@ -590,14 +613,17 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
                           <Language sx={{ fontSize: 20, color: '#6b7280', marginRight: 1 }} />
                           <div className="flex-1">
                             <p className="font-medium text-gray-900 dark:text-white">{t('roasterDetail.website')}</p>
-                            <a
+                            <RoasterLink
+                              roasterId={roaster.id}
+                              clickTarget="website"
+                              source="detail"
                               href={roaster.website}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="text-primary-600 dark:text-primary-400 hover:underline"
                             >
                               {roaster.website.replace(/^https?:\/\//, '')}
-                            </a>
+                            </RoasterLink>
                           </div>
                         </div>
                       </div>
@@ -608,12 +634,15 @@ const RoasterDetail: React.FC<RoasterDetailProps> = ({ id, hideShareHeart = fals
                           <Email sx={{ fontSize: 20, color: '#6b7280', marginRight: 1 }} />
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{t('roasterDetail.email')}</p>
-                            <a
+                            <RoasterLink
+                              roasterId={roaster.id}
+                              clickTarget="email"
+                              source="detail"
                               href={`mailto:${roaster.email}`}
                               className="text-primary-600 dark:text-primary-400 hover:underline underline cursor-pointer"
                             >
                               {roaster.email}
-                            </a>
+                            </RoasterLink>
                           </div>
                         </div>
                       </div>

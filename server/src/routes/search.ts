@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { query, validationResult } from 'express-validator';
 import { prisma } from '../lib/prisma';
 import { getAccentInsensitiveRoasterIds, normalizeForSearch } from '../lib/searchText';
+import { matchRoastersByLocation } from '../lib/canadaPlaces';
 
 // Updated search routes with image URL support - roasters only
 const router = Router();
@@ -388,18 +389,6 @@ router.get('/roasters', [
       }
     }
     
-    // Only add location text filter if no coordinates provided (otherwise we'll do radius filtering)
-    if (location && !(latitude && longitude)) {
-      andClauses.push({
-        OR: [
-          { city: { contains: location as string, mode: 'insensitive' } },
-          { state: { contains: location as string, mode: 'insensitive' } },
-          { address: { contains: location as string, mode: 'insensitive' } },
-          { country: { contains: location as string, mode: 'insensitive' } },
-        ]
-      });
-    }
-
     // Combine all filters with AND logic
     if (andClauses.length > 0) {
       whereClause.AND = andClauses;
@@ -500,10 +489,30 @@ router.get('/roasters', [
       return res.json({ roasters: roastersWithImageUrl, pagination: { total, page, limit, totalPages } });
     }
 
+    // A typed location: match accents and nearby towns, then page through the ordered ids
+    const locationText = typeof location === 'string' ? location.trim() : '';
+    let locationIds: string[] | null = null;
+    if (locationText) {
+      const candidates = await prisma.roaster.findMany({
+        where: whereClause,
+        select: { id: true, city: true, state: true, address: true, country: true, latitude: true, longitude: true },
+        orderBy,
+      });
+      const matches = matchRoastersByLocation(candidates, locationText, radius);
+      if (sort) {
+        // Keep the order the caller asked for
+        const matchedIds = new Set(matches.map((match) => match.id));
+        locationIds = candidates.filter((candidate) => matchedIds.has(candidate.id)).map((candidate) => candidate.id);
+      } else {
+        locationIds = matches.map((match) => match.id);
+      }
+    }
+    const pageIds = locationIds?.slice((page - 1) * limit, page * limit);
+
     // No coordinates provided: use DB pagination
-    const total = await prisma.roaster.count({ where: whereClause });
+    const total = locationIds ? locationIds.length : await prisma.roaster.count({ where: whereClause });
     const roasters = await prisma.roaster.findMany({
-      where: whereClause,
+      where: pageIds ? { id: { in: pageIds } } : whereClause,
       include: {
         owner: { select: { id: true, username: true } },
         reviews: { select: { rating: true } },
@@ -511,9 +520,11 @@ router.get('/roasters', [
         roasterImages: { orderBy: [{ isPrimary: 'desc' }, { uploadedAt: 'asc' }] }
       },
       orderBy,
-      skip: (page - 1) * limit,
-      take: limit,
+      ...(pageIds ? {} : { skip: (page - 1) * limit, take: limit }),
     });
+    if (pageIds) {
+      roasters.sort((a, b) => pageIds.indexOf(a.id) - pageIds.indexOf(b.id));
+    }
 
     const totalPages = Math.max(1, Math.ceil(total / limit));
 

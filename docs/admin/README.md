@@ -104,3 +104,7 @@ The Admin Dashboard is accessible via the main navigation bar (visible only to a
 - [Database Backup Configuration](database-backup.md) - WebDAV setup and backup procedures
 - [Audit Logging](audit-logging.md) - Activity tracking documentation
 See also: [API](api.md), [Design](design.md), [Requirements](requirements.md), [Test Cases](test.md)
+
+## Roaster clicks
+
+The site records a `roaster_click` analytics event when a visitor follows a link to a roaster. `eventData` holds the roaster's `path`, the `target` (`website`, `phone`, `email`, `directions` or `social`) and the `source` (`card` or `detail`). Admin clicks are not recorded. In Analytics, choose the "Roaster click" event type to see clicks per roaster.

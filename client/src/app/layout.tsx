@@ -12,7 +12,7 @@ export const metadata = {
     default: 'The Beans - Coffee Roaster Discovery',
     template: '%s | The Beans',
   },
-  description: 'Discover fresh coffee roasters near you. Find local coffee shops, read reviews, and explore specialty coffee roasters in your area.',
+  description: 'Find independent coffee roasters by town. See what they offer, where they are and how to buy from them directly.',
   keywords: ['coffee', 'roasters', 'coffee shops', 'specialty coffee', 'local coffee', 'coffee discovery'],
   authors: [{ name: 'The Beans' }],
   creator: 'The Beans',
