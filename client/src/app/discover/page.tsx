@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { SearchSection } from '@/components/SearchSection'
 import { RoasterCard } from '@/components/RoasterCard'
 import { apiClient } from '@/lib/api'
+import { readDiscoverSearch, updateDiscoverQuery } from '@/lib/discoverUrl'
 import { Roaster } from '@/types'
 import { Coffee } from '@mui/icons-material'
 
@@ -21,11 +22,34 @@ export default function DiscoverPage() {
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const limit = 20
-  const [filters, setFilters] = useState({
-    search: '',
-    location: '',
+  const [filters, setFilters] = useState(() => ({
+    ...readDiscoverSearch(new URLSearchParams(searchParams?.toString())),
     distance: 25 // Default, will be overridden by user settings
-  })
+  }))
+
+  // The query string this page last read or wrote
+  const knownQuery = useRef(searchParams?.toString() || '')
+  // True when the current history entry is a finished search, so the next one gets its own entry
+  const entryFinished = useRef(true)
+
+  // Keep the address bar on the current search, so it can be bookmarked and shared
+  const writeSearchToUrl = useCallback((search: string, location: string, newEntry: boolean) => {
+    const query = updateDiscoverQuery(window.location.search, { search, location })
+    if (query === null) return
+    knownQuery.current = query
+    const url = query ? `${window.location.pathname}?${query}` : window.location.pathname
+    if (newEntry) window.history.pushState(null, '', url)
+    else window.history.replaceState(null, '', url)
+    entryFinished.current = false
+  }, [])
+
+  const submitSearch = (search: string, location: string) => {
+    // Typing has already updated the filters. Pills and "use my location" have not.
+    const isNewSearch = search !== filters.search || location !== filters.location
+    writeSearchToUrl(search, location, isNewSearch || entryFinished.current)
+    entryFinished.current = true
+    setFilters(prev => ({ ...prev, search, location }))
+  }
 
   // Load user's search radius preference from settings
   useEffect(() => {
@@ -46,22 +70,17 @@ export default function DiscoverPage() {
     loadUserSearchRadius()
   }, [user])
 
-  // Initialize filters from URL parameters
+  // Follow URL changes made elsewhere: back, forward and links to this page
   useEffect(() => {
-    if (!searchParams) return;
-    const urlSearch = searchParams?.get('search') || '';
-    const urlLocation = searchParams?.get('location') || '';
-    const urlSpecialty = searchParams?.get('specialty') || '';
-    
-    // If specialty is provided, put it in the search field instead of separate filter
-    const searchValue = urlSpecialty || urlSearch;
-    
-    setFilters(prev => ({
-      ...prev,
-      search: searchValue,
-      location: urlLocation
-    }));
-  }, [searchParams]);
+    const query = searchParams?.toString() || ''
+    if (query === knownQuery.current) return
+    // Skip a value that a newer URL has already replaced, so it can't undo typing
+    if (query !== new URLSearchParams(window.location.search).toString()) return
+    knownQuery.current = query
+    entryFinished.current = true
+    const fromUrl = readDiscoverSearch(new URLSearchParams(query))
+    setFilters(prev => ({ ...prev, ...fromUrl }))
+  }, [searchParams])
 
   const fetchRoasters = useCallback(async (pageToLoad = 1, append = false) => {
     setLoading(true)
@@ -133,6 +152,14 @@ export default function DiscoverPage() {
     return () => clearTimeout(id)
   }, [filters.search, filters.location, filters.distance, fetchRoasters])
 
+  // Update the URL once typing pauses
+  useEffect(() => {
+    const id = setTimeout(() => {
+      writeSearchToUrl(filters.search, filters.location, entryFinished.current)
+    }, 300)
+    return () => clearTimeout(id)
+  }, [filters.search, filters.location, writeSearchToUrl])
+
   // Infinite scroll sentinel
   const sentinelRef = useRef<HTMLDivElement | null>(null)
   useEffect(() => {
@@ -186,7 +213,7 @@ export default function DiscoverPage() {
               }))}
               onLocationChange={(value) => setFilters(prev => ({ ...prev, location: value }))}
               onSearch={(searchQuery, location) => {
-                setFilters(prev => ({ ...prev, search: searchQuery, location: location }))
+                submitSearch(searchQuery, location)
                 setPage(1)
                 fetchRoasters(1, false)
               }}
@@ -213,12 +240,7 @@ export default function DiscoverPage() {
                   key={roaster.id}
                   roaster={roaster}
                   userLocation={userLocation}
-                  onSpecialtyClick={(specialtyName) => {
-                    setFilters(prev => ({
-                      ...prev,
-                      search: specialtyName
-                    }))
-                  }}
+                  onSpecialtyClick={(specialtyName) => submitSearch(specialtyName, filters.location)}
                   returnTo="/discover"
                 />
               ))

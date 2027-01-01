@@ -7,6 +7,7 @@ This document describes the technical design and architecture of the search feat
 	- Handles user input, specialty pills, location, and triggers search via props/callbacks.
 	- Debounces input to avoid excessive API calls.
 	- Integrates with Discover page to auto-populate filters from URL params.
+	- The Discover page keeps its URL on the current search (`/discover?search=decaf&location=Ottawa`), so it can be bookmarked and shared. Finished searches get their own browser history entry. The rules are in `client/src/lib/discoverUrl.ts`.
 
 ## Backend
 - **API:** Express.js routes in `server/src/routes/search.ts`
