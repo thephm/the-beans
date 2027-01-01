@@ -18,7 +18,7 @@
   },
   "footer": {
     "tagline": "Connecter les amateurs de café aux torréfacteurs exceptionnels du monde entier.",
-    "description": "Votre destination ultime pour découvrir des torréfacteurs de café frais. Rejoignez notre communauté d'amateurs de café et ne manquez plus jamais une excellente tasse.",
+    "description": "Un guide des torréfacteurs de café indépendants, ville par ville. Trouvez-en un près de chez vous ou suggérez-en un qui nous manque.",
     "support": "Support",
     "contactUs": "Nous contacter",
     "apiDocs": "Documentation API",
@@ -69,7 +69,7 @@
     "signUpForFree": "Inscrivez-vous gratuitement",
     "signInHere": "Connectez-vous ici",
     "createAccount": "Créez votre compte",
-    "joinCommunity": "Rejoignez notre communauté d'amateurs de café",
+    "joinCommunity": "Enregistrez vos torréfacteurs préférés",
     "agreeToTerms": "J'accepte les",
     "and": "et",
     "termsOfService": "Conditions d'utilisation",
@@ -78,8 +78,8 @@
     "orSignUpWith": "Ou inscrivez-vous avec",
     "google": "Google",
     "twitter": "Twitter", 
-    "joinCommunityTitle": "Rejoignez notre communauté !",
-    "joinCommunitySubtitle": "Créez votre compte gratuit et commencez à découvrir d'incroyables torréfacteurs",
+    "joinCommunityTitle": "Créez votre compte",
+    "joinCommunitySubtitle": "Un compte gratuit vous permet d'enregistrer vos torréfacteurs préférés. Vous pouvez naviguer sans compte.",
     "emailAddress": "Adresse e-mail",
     "creatingAccount": "Création du compte...",
     "passwordsNotMatch": "Les mots de passe ne correspondent pas",
@@ -366,13 +366,13 @@
   "hero": {
     "title": "Découvrez un café incroyable",
     "subtitle": "Trouvez les meilleurs torréfacteurs de café locaux de votre région. De l'espresso artisanal aux grains de spécialité d'origine unique, découvrez votre tasse parfaite.",
-    "joinCommunity": "Rejoignez la communauté",
+    "suggestRoaster": "Suggérer un torréfacteur",
     "locationBased": "Basé sur la localisation",
     "locationDescription": "Trouvez des torréfacteurs près de votre emplacement",
     "qualityBeans": "Grains de qualité",
     "qualityDescription": "Découvrez des torréfacteurs de café frais et artisanaux",
-    "community": "Communauté",
-    "communityDescription": "Connectez-vous avec d'autres passionnés de café"
+    "favourites": "Vos favoris",
+    "favouritesDescription": "Enregistrez vos torréfacteurs préférés avec un compte gratuit"
   },
   "common": {
     "openUrl": "Ouvrir {{value}} dans un nouvel onglet",
@@ -430,18 +430,18 @@
         "description": "Trouvez d'incroyables torréfacteurs de café dans votre quartier et au-delà."
       },
       "buildCommunity": {
-        "title": "Construire une Communauté",
-        "description": "Connectez-vous avec d'autres amateurs de café et partagez vos découvertes préférées."
+        "title": "Aidez-nous à grandir",
+        "description": "Vous connaissez un torréfacteur qui nous manque ? Suggérez-le et nous l'examinerons."
       },
       "qualityFirst": {
-        "title": "Qualité d'abord",
-        "description": "Chaque torréfacteur de notre plateforme est soigneusement sélectionné pour l'excellence."
+        "title": "Vérifié par une personne",
+        "description": "Chaque fiche est examinée par une personne avant de paraître sur le site."
       }
     },
     "story": {
       "title": "Notre Histoire",
-      "paragraph1": "The Beans est né d'une simple frustration : trouver un café vraiment exceptionnel ne devrait pas être difficile. En tant qu'amateurs de café nous-mêmes, nous avons remarqué que les meilleurs torréfacteurs étaient souvent des joyaux cachés, connus seulement des locaux ou découverts par hasard.",
-      "paragraph2": "Nous avons créé The Beans pour changer cela. Notre plateforme rassemble des torréfacteurs passionnés et des amateurs de café curieux dans une communauté belle et facile à utiliser.",
+      "paragraph1": "The Beans est né d'une simple frustration : trouver un café vraiment exceptionnel ne devrait pas être difficile. Pour une personne qui aime le café, les meilleurs torréfacteurs semblaient souvent des joyaux cachés, connus seulement des locaux ou découverts par hasard.",
+      "paragraph2": "Nous avons créé The Beans pour changer cela. Il réunit des torréfacteurs de café indépendants au même endroit, pour que vous sachiez qui torréfie près de chez vous.",
       "paragraph3": "Que vous cherchiez ce mélange d'espresso parfait, ou que vous vouliez découvrir ce qui se prépare dans votre quartier, The Beans est votre guide vers l'excellence du café."
     },
     "values": {
@@ -452,11 +452,11 @@
       },
       "community": {
         "title": "Communauté",
-        "description": "Le café rassemble les gens. Nous favorisons les connexions entre les créateurs de café et les amateurs de café qui s'étendent au-delà des transactions."
+        "description": "Les torréfacteurs indépendants font partie de leur ville. Nous vous dirigeons directement vers eux, pour les visiter ou acheter directement."
       },
       "quality": {
         "title": "Qualité",
-        "description": "Nous croyons que tout le monde mérite un café exceptionnel. C'est pourquoi nous sélectionnons soigneusement chaque torréfacteur sur notre plateforme."
+        "description": "Un guide n'est utile que si l'on peut s'y fier. C'est pourquoi une personne examine chaque fiche avant sa mise en ligne."
       },
       "innovation": {
         "title": "Innovation",
@@ -464,15 +464,15 @@
       }
     },
     "team": {
-      "title": "Rencontrez l'Équipe",
-      "subtitle": "Passionnés de Café",
-      "description": "Nous sommes une petite équipe passionnée d'amateurs de café, de designers et de développeurs qui croient que les excellentes expériences de café devraient être accessibles à tous. Nos divers antécédents en technologie, hospitalité et culture du café informent tout ce que nous construisons."
+      "title": "Qui est derrière The Beans",
+      "subtitle": "Une personne passionnée de café et de techno",
+      "description": "The Beans est créé et géré par une seule personne au Canada, passionnée de café et de technologie, qui veut que les torréfacteurs indépendants soient plus faciles à trouver."
     },
     "cta": {
       "title": "Prêt à Découvrir un Café Incroyable ?",
-      "subtitle": "Rejoignez notre communauté et commencez à explorer le meilleur café que votre région a à offrir.",
+      "subtitle": "Trouvez les torréfacteurs de votre région. Aucun compte requis.",
       "startExploring": "Commencer l'Exploration",
-      "joinCommunity": "Rejoindre la Communauté"
+      "createAccount": "Créer un compte"
     }
   },
   "roasterDetail": {
@@ -497,6 +497,7 @@
   "onlineOnlyDesc": "Ce torréfacteur fonctionne exclusivement en ligne sans magasin de détail physique.",
   "hoursNotAvailable": "Informations sur les heures non disponibles",
   "callAction": "Appeler",
+    "directions": "Itinéraire",
   "socials": "Réseaux sociaux"
   },
   "carousel": {
@@ -571,6 +572,7 @@
       },
       "eventTypes": {
         "page_view": "Vue de page",
+        "roaster_click": "Clic vers un torréfacteur",
         "signup": "Inscription",
         "login": "Connexion",
         "favourite": "Favori",

@@ -43,11 +43,11 @@ export function Hero() {
                 {t('nav.discover')}
               </Link>
               <Link
-                href="/signup"
+                href="/suggest"
                 className="bg-white text-primary-600 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-primary-200 hover:border-primary-400 hover:bg-primary-50 transition-all flex items-center gap-2"
               >
                 <Coffee sx={{ fontSize: 24 }} />
-                {t('hero.joinCommunity')}
+                {t('hero.suggestRoaster')}
               </Link>
             </motion.div>
           )}
@@ -81,8 +81,8 @@ export function Hero() {
                     <div className="w-16 h-16 bg-gradient-to-br from-orchid-500 to-primary-500 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Favorite sx={{ color: 'white', fontSize: 32 }} />
                     </div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{t('hero.community')}</h3>
-                    <p className="text-gray-600 dark:text-gray-300">{t('hero.communityDescription')}</p>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{t('hero.favourites')}</h3>
+                    <p className="text-gray-600 dark:text-gray-300">{t('hero.favouritesDescription')}</p>
                   </div>
                 </div>
               </div>

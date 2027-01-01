@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/contexts/AuthContext'
 import { useFeatureFlags } from '@/hooks/useFeatureFlags'
 import RoasterImage from '@/components/RoasterImage'
+import { RoasterLink } from '@/components/RoasterLink'
 import { apiClient } from '@/lib/api'
 import { getSocial } from '@/lib/socials'
 import { 
@@ -206,8 +207,11 @@ export function RoasterCard({ roaster, userLocation, onSpecialtyClick, returnTo 
     return (
       <>
         {socialLinks.map(({ url, Icon, name, color }) => (
-          <a
+          <RoasterLink
             key={name}
+            roasterId={roaster.id}
+            clickTarget="social"
+            source="card"
             href={url}
             target="_blank"
             rel="noopener noreferrer"
@@ -222,7 +226,7 @@ export function RoasterCard({ roaster, userLocation, onSpecialtyClick, returnTo 
                 '&:hover': { color: color }
               }} 
             />
-          </a>
+          </RoasterLink>
         ))}
       </>
     )

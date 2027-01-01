@@ -150,7 +150,7 @@ export default function AboutPage() {
                   href="/signup"
                   className="border-2 border-primary-500 text-primary-600 px-8 py-3 rounded-lg hover:bg-primary-50 transition-colors text-lg"
                 >
-                  {t('about.cta.joinCommunity')}
+                  {t('about.cta.createAccount')}
                 </Link>
               )}
             </div>

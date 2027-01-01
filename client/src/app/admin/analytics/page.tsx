@@ -42,6 +42,7 @@ export default function AnalyticsDashboard() {
 
 	       const eventTypeLabels: Record<string, string> = useMemo(() => ({
 		       page_view: tr('admin.analytics.eventTypes.page_view', 'Page View'),
+		       roaster_click: tr('admin.analytics.eventTypes.roaster_click', 'Roaster Click'),
 		       signup: tr('admin.analytics.eventTypes.signup', 'Signup'),
 		       login: tr('admin.analytics.eventTypes.login', 'Login'),
 		       favourite: tr('admin.analytics.eventTypes.favourite', 'Favourite'),
@@ -441,6 +442,7 @@ export default function AnalyticsDashboard() {
 								<label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{tr('admin.analytics.filters.eventType', 'Event Type')}</label>
 								<select value={eventType} onChange={(e) => setEventType(e.target.value)} className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100">
 									<option value="page_view">{tr('admin.analytics.eventTypes.page_view', 'Page View')}</option>
+									<option value="roaster_click">{tr('admin.analytics.eventTypes.roaster_click', 'Roaster Click')}</option>
 									<option value="signup">{tr('admin.analytics.eventTypes.signup', 'Signup')}</option>
 									<option value="login">{tr('admin.analytics.eventTypes.login', 'Login')}</option>
 									   <option value="favourite">{tr('admin.analytics.eventTypes.favourite', 'Favourite')}</option>
