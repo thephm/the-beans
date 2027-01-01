@@ -64,7 +64,11 @@ const buildMarkdownRoasterLink = (name: string, id: string) => `[${escapeMarkdow
 const formatQuotedValue = (value: string) => `"${value}"`;
 
 const formatChangeText = (change: CSVImportFieldChange) => {
-  return `changed ${change.field} from ${formatQuotedValue(change.from)} to ${formatQuotedValue(change.to)}`;
+  if (!change.from) {
+    return `${change.field} added ${formatQuotedValue(change.to)}`;
+  }
+
+  return `${change.field} changed from ${formatQuotedValue(change.from)} to ${formatQuotedValue(change.to)}`;
 };
 
 const parseImportMessage = (message: string) => {
