@@ -50,6 +50,7 @@ export const metadata = {
 
 
 import { DarkModeScript } from './theme-script'
+import { fontVariables } from './fonts'
 
 export default function RootLayout({
   children,
@@ -57,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />

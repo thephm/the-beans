@@ -1,3 +1,5 @@
+const defaultTheme = require('tailwindcss/defaultTheme')
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
@@ -9,6 +11,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', ...defaultTheme.fontFamily.sans],
+        heading: ['var(--font-heading-f)', 'var(--font-fraunces)', ...defaultTheme.fontFamily.serif],
+      },
       colors: {
         primary: {
           50: '#faf7ff',
