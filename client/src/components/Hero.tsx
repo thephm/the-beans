@@ -8,10 +8,12 @@ import { useAuth } from '@/contexts/AuthContext'
 
 export function Hero() {
   const { t } = useTranslation()
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+  // Wait for the sign-in check, so the intro tiles don't flash for signed-in people
+  const showIntro = !loading && !user
   
   return (
-    <section className={`pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none ${user ? 'pb-0' : 'pb-4'}`}>
+    <section className="pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none pb-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           <motion.div
@@ -23,36 +25,34 @@ export function Hero() {
             <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-primary-700 to-orchid-600 bg-clip-text text-transparent mb-6 leading-relaxed pb-2">
               {t('hero.title')}
             </h1>
-            <p className={`text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto ${user ? 'mb-4' : 'mb-8'}`}>
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
               {t('hero.subtitle')}
             </p>
           </motion.div>
 
-          {!user && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="grid w-fit mx-auto grid-cols-1 sm:grid-cols-[auto_auto] gap-4 mb-12 opacity-100"
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className={`grid w-fit mx-auto grid-cols-1 sm:grid-cols-[auto_auto] gap-4 opacity-100 ${showIntro ? 'mb-12' : ''}`}
+          >
+            <Link
+              href="/discover"
+              className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white h-[60px] px-8 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <Link
-                href="/discover"
-                className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white h-[60px] px-8 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <Public sx={{ fontSize: 20 }} />
-                {t('nav.discover')}
-              </Link>
-              <Link
-                href="/suggest"
-                className="bg-white text-primary-600 h-[60px] px-5 rounded-xl font-semibold text-base border border-primary-200 hover:border-primary-400 hover:bg-primary-50 dark:!border-primary-500 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <Coffee sx={{ fontSize: 20 }} />
-                {t('hero.suggestRoaster')}
-              </Link>
-            </motion.div>
-          )}
+              <Public sx={{ fontSize: 20 }} />
+              {t('nav.discover')}
+            </Link>
+            <Link
+              href="/suggest"
+              className="bg-white text-primary-600 h-[60px] px-5 rounded-xl font-semibold text-base border border-primary-200 hover:border-primary-400 hover:bg-primary-50 dark:!border-primary-500 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <Coffee sx={{ fontSize: 20 }} />
+              {t('hero.suggestRoaster')}
+            </Link>
+          </motion.div>
 
-          {!user && (
+          {showIntro && (
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
