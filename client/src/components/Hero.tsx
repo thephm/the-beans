@@ -11,7 +11,7 @@ export function Hero() {
   const { user } = useAuth()
   
   return (
-    <section className={`pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none ${user ? 'pb-0' : 'pb-16'}`}>
+    <section className={`pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none ${user ? 'pb-0' : 'pb-4'}`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           <motion.div

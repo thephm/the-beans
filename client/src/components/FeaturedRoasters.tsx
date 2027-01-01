@@ -67,7 +67,7 @@ export function FeaturedRoasters() {
 
   if (loading) {
     return (
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-lavender-50 to-orchid-50">
+      <section className="pt-4 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-lavender-50 to-orchid-50">
         <div className="max-w-7xl mx-auto text-center">
           <div className="text-lg text-gray-600">Loading featured roasters...</div>
         </div>
@@ -76,7 +76,7 @@ export function FeaturedRoasters() {
   }
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-lavender-50 to-orchid-50 dark:bg-gray-950 dark:bg-none">
+    <section className="pt-4 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary-50 via-lavender-50 to-orchid-50 dark:bg-gray-950 dark:bg-none">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
