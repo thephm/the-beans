@@ -20,7 +20,7 @@ export function Footer() {
               <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-orchid-500 rounded-lg flex items-center justify-center">
                 <Coffee sx={{ color: 'white', fontSize: 16 }} />
               </div>
-              <span className="font-bold text-xl">The Beans</span>
+              <span className="font-heading font-bold text-xl">The Beans</span>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
               {t('footer.description')}
