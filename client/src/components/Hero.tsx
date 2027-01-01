@@ -11,7 +11,7 @@ export function Hero() {
   const { user } = useAuth()
   
   return (
-    <section className={`pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none ${user ? 'pb-0' : 'pb-16'}`}>
+    <section className={`pt-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-lavender-50 via-primary-50 to-orchid-50 dark:bg-gray-950 dark:bg-none ${user ? 'pb-0' : 'pb-4'}`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           <motion.div
@@ -37,16 +37,16 @@ export function Hero() {
             >
               <Link
                 href="/discover"
-                className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2"
+                className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white px-12 py-4 rounded-xl font-semibold text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2"
               >
                 <Public sx={{ fontSize: 24 }} />
                 {t('nav.discover')}
               </Link>
               <Link
                 href="/suggest"
-                className="bg-white text-primary-600 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-primary-200 hover:border-primary-400 hover:bg-primary-50 transition-all flex items-center gap-2"
+                className="bg-white text-primary-600 px-4 py-2 rounded-lg font-medium text-sm border border-primary-200 hover:border-primary-400 hover:bg-primary-50 transition-all flex items-center gap-2"
               >
-                <Coffee sx={{ fontSize: 24 }} />
+                <Coffee sx={{ fontSize: 18 }} />
                 {t('hero.suggestRoaster')}
               </Link>
             </motion.div>
