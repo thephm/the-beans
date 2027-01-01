@@ -443,7 +443,7 @@
     },
     "story": {
       "title": "Our Story",
-      "paragraph1": "The Beans was born from a simple frustration: finding truly exceptional coffee shouldn't be hard. As coffee enthusiasts ourselves, we noticed that the best roasters were often hidden gems, known only to locals or discovered by chance.",
+      "paragraph1": "The Beans was born from a simple frustration: finding truly exceptional coffee shouldn't be hard. To a coffee lover, it seemed that the best roasters were often hidden gems, known only to locals or discovered by chance.",
       "paragraph2": "We created The Beans to change that. It gathers independent coffee roasters in one place, so you can see who is roasting near you.",
       "paragraph3": "Whether you're searching for that perfect espresso blend, or wanting to discover what's roasting in your neighborhood, The Beans is your guide to coffee excellence."
     },
@@ -467,9 +467,9 @@
       }
     },
     "team": {
-      "title": "Meet the Team",
-      "subtitle": "Coffee Enthusiasts",
-      "description": "We're a small but passionate team of coffee lovers, designers, and developers who believe that great coffee experiences should be accessible to everyone. Our diverse backgrounds in technology, hospitality, and coffee culture inform everything we build."
+      "title": "Who's Behind The Beans",
+      "subtitle": "A Coffee Lover Techie",
+      "description": "The Beans is built and run by one person in Canada: a techie who loves coffee and wants independent roasters to be easier to find."
     },
     "cta": {
       "title": "Ready to Discover Amazing Coffee?",

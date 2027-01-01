@@ -440,7 +440,7 @@
     },
     "story": {
       "title": "Notre Histoire",
-      "paragraph1": "The Beans est né d'une simple frustration : trouver un café vraiment exceptionnel ne devrait pas être difficile. En tant qu'amateurs de café nous-mêmes, nous avons remarqué que les meilleurs torréfacteurs étaient souvent des joyaux cachés, connus seulement des locaux ou découverts par hasard.",
+      "paragraph1": "The Beans est né d'une simple frustration : trouver un café vraiment exceptionnel ne devrait pas être difficile. Pour une personne qui aime le café, les meilleurs torréfacteurs semblaient souvent des joyaux cachés, connus seulement des locaux ou découverts par hasard.",
       "paragraph2": "Nous avons créé The Beans pour changer cela. Il réunit des torréfacteurs de café indépendants au même endroit, pour que vous sachiez qui torréfie près de chez vous.",
       "paragraph3": "Que vous cherchiez ce mélange d'espresso parfait, ou que vous vouliez découvrir ce qui se prépare dans votre quartier, The Beans est votre guide vers l'excellence du café."
     },
@@ -464,9 +464,9 @@
       }
     },
     "team": {
-      "title": "Rencontrez l'Équipe",
-      "subtitle": "Passionnés de Café",
-      "description": "Nous sommes une petite équipe passionnée d'amateurs de café, de designers et de développeurs qui croient que les excellentes expériences de café devraient être accessibles à tous. Nos divers antécédents en technologie, hospitalité et culture du café informent tout ce que nous construisons."
+      "title": "Qui est derrière The Beans",
+      "subtitle": "Une personne passionnée de café et de techno",
+      "description": "The Beans est créé et géré par une seule personne au Canada, passionnée de café et de technologie, qui veut que les torréfacteurs indépendants soient plus faciles à trouver."
     },
     "cta": {
       "title": "Prêt à Découvrir un Café Incroyable ?",
