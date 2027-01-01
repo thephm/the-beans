@@ -33,20 +33,20 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 opacity-100"
+              className="grid w-fit mx-auto grid-cols-1 sm:grid-cols-[auto_auto] gap-4 mb-12 opacity-100"
             >
               <Link
                 href="/discover"
-                className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white px-12 py-4 rounded-xl font-semibold text-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2"
+                className="bg-gradient-to-r from-primary-500 to-orchid-500 text-white h-[60px] px-8 rounded-xl font-semibold text-base shadow-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <Public sx={{ fontSize: 24 }} />
+                <Public sx={{ fontSize: 20 }} />
                 {t('nav.discover')}
               </Link>
               <Link
                 href="/suggest"
-                className="bg-white text-primary-600 px-4 py-2 rounded-lg font-medium text-sm border border-primary-200 hover:border-primary-400 hover:bg-primary-50 transition-all flex items-center gap-2"
+                className="bg-white text-primary-600 h-[60px] px-5 rounded-xl font-semibold text-base border border-primary-200 hover:border-primary-400 hover:bg-primary-50 dark:!border-primary-500 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <Coffee sx={{ fontSize: 18 }} />
+                <Coffee sx={{ fontSize: 20 }} />
                 {t('hero.suggestRoaster')}
               </Link>
             </motion.div>
